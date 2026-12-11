@@ -1,0 +1,378 @@
+/* =========================================
+   PALETA DE CORES
+========================================= */
+
+:root {
+    --fundo: #D4A017;   /* mostarda */
+    --azul: #1F7B83;
+    --vermelho: #D9392B;
+    --amarelo: #F8B814;
+    --creme: #F7ECC8;
+    --tinta: #1B1220;
+    --ameixa: #5D4559;
+    --pessego: #E3A27F;
+    --lavanda: #B9A4E0;
+    --rosa: #D9998F;
+    --painel: #F7ECC8;
+    --texto: #1B1220;
+    --caixa: #fff;
+}
+
+/* Modo escuro */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fundo: #1B1220;
+        --painel: #2a1d31;
+        --texto: #F7ECC8;
+        --caixa: #3a2a42;
+    }
+
+    .contador {
+        color: var(--amarelo);
+    }
+}
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Comic Neue', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+.tag,
+.titulo-rodape,
+.links a,
+.nota,
+.capa b,
+.contador,
+.menu-navegacao a {
+    font-family: 'Bangers', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: .04em;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+header {
+    background:
+        radial-gradient(rgba(27, 18, 32, .18) 2px, transparent 2px) 0 0 / 16px 16px,
+        var(--azul);
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-bottom: 6px solid var(--tinta);
+
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    column-gap: 2.5rem;
+}
+
+.foto {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border: 5px solid var(--tinta);
+   transform: rotate(-3deg);   /* inclina igual à caixa "A Leitura" */
+    box-shadow: 6px 6px 0 var(--tinta);
+}
+
+header h1 { grid-column: 2; }
+
+.subtitulo {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.menu-navegacao { grid-column: 1 / -1; }
+
+.destaque {
+    display: block;
+    width: fit-content;
+    margin: .6rem auto;
+    padding: .2rem 2rem;
+    background: var(--amarelo);
+    color: var(--vermelho);
+    font-size: clamp(3.5rem, 17vw, 8rem);
+    line-height: 1;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+    border: 6px solid var(--tinta);
+    box-shadow: 8px 8px 0 var(--tinta);
+    text-shadow: 4px 4px 0 var(--tinta);
+}
+
+.subtitulo {
+    display: inline-block;
+    margin: .8rem 0 1.2rem;
+    background: var(--creme);
+    color: var(--tinta);
+    border: 4px solid var(--tinta);
+    border-radius: 20px;
+    padding: .3rem 1.2rem;
+    box-shadow: 5px 5px 0 var(--tinta);
+    font-weight: 700;
+}
+
+/* =========================================
+   MENU DE NAVEGAÇÃO
+========================================= */
+
+.menu-navegacao ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    justify-content: center;
+}
+
+.menu-navegacao a {
+    display: block;
+    background: var(--creme);
+    color: var(--tinta);
+    text-decoration: none;
+    font-size: 1.3rem;
+    padding: .2rem 1rem;
+    border: 4px solid var(--tinta);
+    box-shadow: 4px 4px 0 var(--tinta);
+}
+
+.menu-navegacao a:hover {
+    background: var(--vermelho);
+    color: var(--creme);
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.conteudo-principal {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.conteudo-principal section {
+    scroll-margin-top: 1rem;
+}
+
+.apresentacao,
+.Futuro,
+.Estante {
+    grid-column: 1 / -1;
+}
+
+article {
+    position: relative;
+    height: 100%;
+    background: var(--painel);
+    border: 5px solid var(--tinta);
+    box-shadow: 8px 8px 0 var(--tinta);
+    padding: 1.4rem 1.2rem 1.2rem;
+}
+
+article h2 {
+    margin: 0 0 .4rem;
+    font-size: 2rem;
+    color: var(--vermelho);
+}
+
+.tag {
+    position: absolute;
+    top: -16px;
+    left: 14px;
+    background: var(--azul);
+    color: var(--creme);
+    text-transform: uppercase;
+    padding: .1rem .8rem;
+    border: 4px solid var(--tinta);
+    transform: rotate(-2deg);
+}
+
+
+.balao {
+    position: relative;
+    display: inline-block;
+    background: var(--caixa);
+    color: var(--tinta);
+    border: 4px solid var(--tinta);
+    border-radius: 24px;
+    padding: .6rem 1rem;
+    margin: .8rem 0 1rem;
+}
+
+.balao::after {
+    content: "";
+    position: absolute;
+    bottom: -18px;
+    left: 30px;
+    border: 10px solid transparent;
+    border-top: 12px solid var(--tinta);
+}
+
+.pensamento {
+    display: inline-block;
+    background: var(--lavanda);
+    color: var(--tinta);
+    border: 4px dashed var(--tinta);
+    border-radius: 40px;
+    padding: .6rem 1.2rem;
+}
+
+.pensamento::before {
+    content: "💭 ";
+}
+.contador {
+    font-size: 1.4rem;
+    color: var(--azul);
+    margin: 0;
+}
+
+.prateleira {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    padding: 1.4rem 1rem 0;
+    border-bottom: 14px solid var(--ameixa);
+    margin-top: .6rem;
+}
+
+.livro {
+    width: 130px;
+    text-align: center;
+}
+
+.capa {
+    height: 190px;
+    border: 4px solid var(--tinta);
+    box-shadow: 5px 5px 0 var(--tinta);
+    color: var(--tinta);
+    padding: .7rem .5rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition: transform .15s;
+}
+
+.capa:hover {
+    transform: translateY(-6px) rotate(-2deg);
+}
+
+.capa b {
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.capa i {
+    font-size: .9rem;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.capa.vazia {
+    opacity: .55;
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--texto);
+}
+
+/* Cores das capas */
+
+.c1 {
+    background: var(--amarelo);
+}
+
+.c2 {
+    background: var(--lavanda);
+}
+
+.c3 {
+    background: var(--pessego);
+}
+
+.c4 {
+    background: var(--rosa);
+}
+
+.c5 {
+    background: var(--creme);
+}
+.estrelas {
+    margin-top: .7rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--vermelho);
+    letter-spacing: 2px;
+}
+
+.nota {
+    font-size: .95rem;
+    opacity: .85;
+    margin-bottom: .8rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem 2.5rem;
+    border-top: 6px solid var(--tinta);
+    background: var(--painel);
+}
+
+.titulo-rodape {
+    font-size: 1.6rem;
+    margin: 0 0 .8rem;
+    color: var(--vermelho);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+}
+
+.links a {
+    background: var(--amarelo);
+    color: var(--tinta);
+    font-size: 1.3rem;
+    text-decoration: none;
+    padding: .4rem 1.1rem;
+    border: 4px solid var(--tinta);
+    box-shadow: 4px 4px 0 var(--tinta);
+}
+
+.links a:hover {
+    background: var(--vermelho);
+    color: var(--creme);
+}
+```
